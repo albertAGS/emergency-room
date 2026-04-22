@@ -1,0 +1,78 @@
+<mat-card>
+  <mat-card-title>
+    Waiting Queue ({{ queueLength() }})
+    <button
+      mat-flat-button
+      color="primary"
+      class="add-btn"
+      (click)="addPatient()"
+    >
+      + Add Patient
+    </button>
+  </mat-card-title>
+  <table
+    mat-table
+    [dataSource]="sortedQueue()"
+    class="mat-elevation-z8 queue-table"
+  >
+    <!-- Position Column -->
+    <ng-container matColumnDef="position">
+      <th mat-header-cell *matHeaderCellDef>No.</th>
+      <td mat-cell *matCellDef="let element; let i = index">
+        {{ element.position ?? i + 1 }}
+      </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <!-- Waiting Column -->
+    <ng-container matColumnDef="waiting">
+      <th mat-header-cell *matHeaderCellDef>Waiting</th>
+      <td mat-cell *matCellDef="let el">
+        {{ el.arrivalAt | waiting | date: 'mm:ss' : 'UTC' }}
+      </td>
+    </ng-container>
+
+    <!-- Triage Column -->
+    <ng-container matColumnDef="triage">
+      <th mat-header-cell *matHeaderCellDef>Triage</th>
+      <td mat-cell *matCellDef="let el">
+        {{ triageLevel[el.triageLevel] }}
+      </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let element">
+        <button
+          mat-icon-button
+          color="primary"
+          aria-label="Open"
+          (click)="open(element)"
+        >
+          <mat-icon>open_in_new</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          color="warn"
+          aria-label="Remove"
+          (click)="remove(element)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      [ngClass]="TRIAGE_CLASS_MAP[row.triageLevel]"
+    ></tr>
+  </table>
+</mat-card>

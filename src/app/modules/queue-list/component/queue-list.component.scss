@@ -1,0 +1,60 @@
+.add-btn {
+  margin-left: 16px;
+}
+.queue-table {
+  width: 100%;
+  margin-top: 12px;
+}
+/* ensure mat-cell spans full row since row component contains columns */
+tr[mat-row] td[mat-cell] {
+  padding: 0;
+  border: none;
+}
+
+/* subtle background + good contrast */
+.triage-immediate {
+  background-color: #ffebee;
+  color: #b71c1c;
+} /* red-ish */
+.triage-very-urgent {
+  background-color: #fff3e0;
+  color: #e65100;
+} /* orange */
+.triage-urgent {
+  background-color: #fff8e1;
+  color: #f57f17;
+} /* amber */
+.triage-standard {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+} /* green */
+.triage-non-urgent {
+  background-color: #eceff1;
+  color: #37474f;
+} /* grey */
+
+/* keep table row hover and padding intact */
+.mat-row.triage-immediate,
+.mat-row.triage-very-urgent,
+.mat-row.triage-urgent,
+.mat-row.triage-standard,
+.mat-row.triage-non-urgent {
+  transition: background-color 150ms;
+}
+
+/* optional: stronger left border to indicate priority */
+.triage-immediate {
+  border-left: 4px solid #d32f2f;
+}
+.triage-very-urgent {
+  border-left: 4px solid #f57c00;
+}
+.triage-urgent {
+  border-left: 4px solid #ffa000;
+}
+.triage-standard {
+  border-left: 4px solid #43a047;
+}
+.triage-non-urgent {
+  border-left: 4px solid #607d8b;
+}

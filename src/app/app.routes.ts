@@ -4,7 +4,7 @@ export const appRoutes: Route[] = [
   {
     path: '',
     loadChildren: async () =>
-      (await import('./layout/layout.routes')).LATOUT_ROUTES,
+      (await import('./layout/layout.routes')).LAYOUT_ROUTES,
   },
   {
     path: '**',

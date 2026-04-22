@@ -1,12 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { IntakeForm, IntakeValue } from '@shared/models/patient.interface';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IntakeForm } from '@shared/models/patient.interface';
+import { PatientsStore } from '@shared/store/patient.store';
 
 @Component({
   selector: 'app-intake-form',
@@ -20,11 +28,16 @@ import { IntakeForm, IntakeValue } from '@shared/models/patient.interface';
     MatSelectModule,
     MatButtonModule,
     MatSnackBarModule,
+    MatCard,
+    MatCardContent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IntakeFormComponent {
   private readonly fb = inject(FormBuilder);
+  private readonly patientStore = inject(PatientsStore);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly triageOptions = [
     { value: 1, label: 'Level 1 — Immediate' },
@@ -33,6 +46,8 @@ export class IntakeFormComponent {
     { value: 4, label: 'Level 4 — Standard' },
     { value: 5, label: 'Level 5 — Non-Urgent' },
   ];
+
+  isLoading = computed(() => this.patientStore.isLoading());
 
   readonly form = this.fb.group<IntakeForm>({
     name: this.fb.control('', {
@@ -52,7 +67,9 @@ export class IntakeFormComponent {
     }),
   });
 
-  loading = false;
+  goBack() {
+    this.router.navigate(['../'], { relativeTo: this.route });
+  }
 
   submit(): void {
     if (this.form.invalid) {
@@ -60,13 +77,18 @@ export class IntakeFormComponent {
       return;
     }
 
-    this.loading = true;
+    const value = this.form.getRawValue();
+    this.patientStore.addPatient(value);
+    this.resetForm();
+  }
 
-    const value: IntakeValue = this.form.getRawValue();
-
+  private resetForm() {
     this.form.reset({ triageLevel: 3 });
-
-    this.loading = false;
+    this.form.markAsPristine();
+    this.form.markAsUntouched();
+    this.form.updateValueAndValidity();
+    this.form.setErrors(null);
+    Object.values(this.form.controls).forEach((c) => c.setErrors(null));
   }
 
   get name() {

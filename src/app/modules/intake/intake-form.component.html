@@ -1,65 +1,91 @@
-<form class="intake-form" (ngSubmit)="submit()" [formGroup]="form" novalidate>
-  <mat-form-field appearance="outline" class="full">
-    <mat-label>Patient name</mat-label>
-    <input matInput formControlName="name" autocomplete="name" />
-
-    @if (name.hasError('required')) {
-      <mat-error>Name is required</mat-error>
-    }
-    @if (name.hasError('minlength')) {
-      <mat-error>Enter at least 2 characters</mat-error>
-    }
-  </mat-form-field>
-
-  <mat-form-field appearance="outline" class="small">
-    <mat-label>Age</mat-label>
-    <input matInput type="number" formControlName="age" />
-
-    @if (age.hasError('required')) {
-      <mat-error>Age is required</mat-error>
-    }
-    @if (age.hasError('min') || age.hasError('max')) {
-      <mat-error>Enter a valid age (0–120)</mat-error>
-    }
-  </mat-form-field>
-
-  <mat-form-field appearance="outline" class="full">
-    <mat-label>Chief complaint</mat-label>
-    <textarea matInput rows="3" formControlName="chiefComplaint"></textarea>
-
-    @if (chiefComplaint.hasError('required')) {
-      <mat-error>Chief complaint is required</mat-error>
-    }
-    @if (chiefComplaint.hasError('minlength')) {
-      <mat-error>Provide more details (min 5 chars)</mat-error>
-    }
-  </mat-form-field>
-
-  <mat-form-field appearance="outline" class="small">
-    <mat-label>Triage level</mat-label>
-    <mat-select formControlName="triageLevel">
-      @for (t of triageOptions; track t.value) {
-        <mat-option [value]="t.value">{{ t.label }}</mat-option>
-      }
-    </mat-select>
-  </mat-form-field>
-
-  <div class="actions">
-    <button
-      mat-stroked-button
-      type="button"
-      (click)="form.reset({ triageLevel: 3 })"
-      [disabled]="loading"
+<mat-card class="intake-card">
+  <mat-card-content>
+    <form
+      class="intake-form"
+      (ngSubmit)="submit()"
+      [formGroup]="form"
+      novalidate
     >
-      Reset
-    </button>
-    <button
-      mat-flat-button
-      color="primary"
-      type="submit"
-      [disabled]="form.invalid || loading"
-    >
-      Add Patient
-    </button>
-  </div>
-</form>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Patient name</mat-label>
+        <input matInput formControlName="name" autocomplete="name" />
+        @if (name.touched || name.dirty) {
+          @if (name.hasError('required')) {
+            <mat-error>Name is required</mat-error>
+          }
+          @if (name.hasError('minlength')) {
+            <mat-error>Enter at least 2 characters</mat-error>
+          }
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Age</mat-label>
+        <input matInput type="number" formControlName="age" />
+        @if (age.touched || age.dirty) {
+          @if (age.hasError('required')) {
+            <mat-error>Age is required</mat-error>
+          }
+          @if (age.hasError('min') || age.hasError('max')) {
+            <mat-error>Enter a valid age (0–120)</mat-error>
+          }
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Chief complaint</mat-label>
+        <textarea matInput rows="3" formControlName="chiefComplaint"></textarea>
+        @if (chiefComplaint.touched || chiefComplaint.dirty) {
+          @if (chiefComplaint.hasError('required')) {
+            <mat-error>Chief complaint is required</mat-error>
+          }
+          @if (chiefComplaint.hasError('minlength')) {
+            <mat-error>Provide more details (min 5 chars)</mat-error>
+          }
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Triage level</mat-label>
+        <mat-select formControlName="triageLevel">
+          @for (t of triageOptions; track t.value) {
+            <mat-option [value]="t.value">{{ t.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="actions">
+        <div class="left">
+          <button
+            mat-button
+            type="button"
+            class="back-inline"
+            (click)="goBack()"
+            [disabled]="isLoading()"
+          >
+            Back
+          </button>
+        </div>
+
+        <div class="right">
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="form.reset({ triageLevel: 3 })"
+            [disabled]="isLoading()"
+          >
+            Reset
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid || isLoading()"
+          >
+            Add Patient
+          </button>
+        </div>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

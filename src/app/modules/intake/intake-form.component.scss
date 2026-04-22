@@ -1,36 +1,47 @@
-.intake-form {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 12px;
-  align-items: start;
-
-  .full {
-    grid-column: 1 / span 2;
-  }
-
-  .small {
-    width: 100%;
-  }
-
-  .actions {
-    grid-column: 1 / span 2;
-    display: flex;
-    gap: 12px;
-    justify-content: flex-end;
-    margin-top: 8px;
-  }
+.intake-card {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0;
 }
 
-@media (max-width: 600px) {
-  .intake-form {
-    grid-template-columns: 1fr;
-    .full {
-      grid-column: 1;
-    }
-    .actions {
-      button {
-        flex: 1;
-      }
-    }
+.intake-card .mat-card-content {
+  padding: 24px;
+}
+
+.intake-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intake-form .full {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.actions .right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.back-inline {
+  min-width: 64px;
+}
+
+@media (max-width: 520px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .actions .right {
+    justify-content: flex-end;
   }
 }

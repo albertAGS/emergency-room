@@ -1,10 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
+import { MatFormField } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatOption, MatSelect } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Patient } from '@shared/models/patient.interface';
+import { Patient, TriageLevel } from '@shared/models/patient.interface';
 import { PatientsStore } from '@shared/store/patient.store';
 import { WaitingPipe } from '../pipe/waiting.pipe';
 
@@ -16,6 +18,9 @@ import { WaitingPipe } from '../pipe/waiting.pipe';
     MatTableModule,
     MatIconModule,
     WaitingPipe,
+    MatFormField,
+    MatSelect,
+    MatOption,
   ],
   templateUrl: './queue-list.component.html',
   styleUrls: ['./queue-list.component.scss'],
@@ -55,10 +60,14 @@ export class QueueListComponent {
     this.router.navigate(['./new'], { relativeTo: this.route });
   }
 
+  onTriageChange(row: Patient, newLevel: TriageLevel) {
+    this.store.updateTriage(row.id, newLevel);
+  }
+
   open(el: Patient) {
-    /* ... */
+    this.store.dischargePatient(el.id);
   }
   remove(el: Patient) {
-    /* ... */
+    this.store.dischargePatient(el.id);
   }
 }

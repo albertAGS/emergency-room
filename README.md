@@ -94,3 +94,9 @@ For full challenge instructions, see [ASSESSMENT.md](ASSESSMENT.md).
 - Add `TRIAGE_LABELS` record and use directly in table template
 - Ensure Material modules and icon font are configured
 - Documentation updates (this README)
+
+## Third
+
+- Persist patient queue to localStorage so state (including triage levels) survives reloads
+- Add inline mat-select on each row to change triage level
+- Update triage change handler to immediately re-sort the queue and persist the updated list to localStorage
